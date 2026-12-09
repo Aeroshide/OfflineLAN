@@ -23,6 +23,7 @@ stonecutter {
     create(rootProject) {
         // See https://stonecutter.kikugie.dev/wiki/start/#choosing-minecraft-versions
         versions(
+            "26.4",
             "26.3",
             "26.2",
             "26.1.2",

@@ -18,8 +18,37 @@ val requiredJava: JavaVersion = when {
 val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
     ?.asList().orEmpty().map { it.toString() }
 
+val testRunDir = rootProject.file("runs/test-${sc.current.version}")
+
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json") // Useful for interface injection
+
+    mods {
+        register("offlinelan") {
+            sourceSet(sourceSets.main.get())
+        }
+        register("offlinelan-test") {
+            sourceSet(sourceSets.test.get())
+        }
+    }
+
+    runs {
+        register("offlineLanTest") {
+            client()
+            source(sourceSets.test.get())
+            jvmArguments.add("-Dofflinelan.test.enabled=true")
+            task {
+                doFirst {
+                    val savesDir = testRunDir.resolve("saves")
+                    if (savesDir.exists()) savesDir.deleteRecursively()
+                    testRunDir.mkdirs()
+                    testRunDir.resolve("options.txt").writeText(
+                        "onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\n"
+                    )
+                }
+            }
+        }
+    }
 
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1") // Adds names to lambdas - useful for mixins
@@ -27,8 +56,8 @@ loom {
 
     runConfigs.all {
         preferGradleTask = true
-        generateRunConfig = true
-        runDirectory = rootProject.file("run") // Shares the run directory between versions
+        generateRunConfig = name != "offlineLanTest"
+        runDirectory = if (name == "offlineLanTest") testRunDir else rootProject.file("run")
         jvmArguments.add("-Dmixin.debug.export=true") // Exports transformed classes for debugging
     }
 }
@@ -84,6 +113,14 @@ tasks {
 
         filesMatching("fabric.mod.json") { expand(props) }
 
+        val mixinJava = "JAVA_${requiredJava.majorVersion}"
+        inputs.property("mixinJava", mixinJava)
+        filesMatching("*.mixins.json") {
+            expand("java" to mixinJava)
+        }
+    }
+
+    processTestResources {
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
         inputs.property("mixinJava", mixinJava)
         filesMatching("*.mixins.json") {

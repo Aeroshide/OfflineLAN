@@ -4,8 +4,18 @@ mod.name = "OfflineLAN"
 mod.group = "com.aeroshide"
 mod.version = "2.0.0"
 
-deps.fabric_loader = "0.19.5"
-loomx.loom_version = "1.18.1"
+deps.fabric_loader = "0.20.1"
+loomx.loom_version = "1.19.7"
+
+["26.4"]
+# Mod compatibility range in fabric.mod.json
+mod.mc_compat = "~26.4"
+
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["26.4"]
+
+# Per-version dependencies
+deps.fabric_api = "0.169.2+26.4"
 
 ["26.3"]
 # Mod compatibility range in fabric.mod.json
