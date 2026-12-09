@@ -16,7 +16,7 @@ tasks.register("testAllRuntime") {
     notCompatibleWithConfigurationCache("Dynamic process execution of sub-project runClient tasks")
 
     doLast {
-        val versions = listOf("26.3", "26.2", "26.1.2", "1.19.4", "1.18.2", "1.17.1", "1.16.5", "1.14.4")
+        val versions = listOf("26.3", "26.2", "26.1.2", "1.21.11", "1.19.4", "1.18.2", "1.17.1", "1.16.5", "1.14.4")
         val runDir = file("run")
         if (!runDir.exists()) runDir.mkdirs()
         file("run/eula.txt").writeText("eula=true\n")

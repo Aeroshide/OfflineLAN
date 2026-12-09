@@ -9,6 +9,7 @@ base.archivesName = property("mod.id") as String
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
+    sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
     sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
     sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
     else -> JavaVersion.VERSION_1_8
@@ -19,11 +20,6 @@ val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releas
 
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json") // Useful for interface injection
-    val ctNamespace = if (sc.current.parsed >= "26.1") "official" else "named"
-    val processedCt = layout.buildDirectory.file("processed.ct").get().asFile
-    processedCt.parentFile.mkdirs()
-    processedCt.writeText("classTweaker v2 $ctNamespace\n")
-    accessWidenerPath = processedCt
 
     decompilerOptions.named("vineflower") {
         options.put("mark-corresponding-synthetics", "1") // Adds names to lambdas - useful for mixins
@@ -92,11 +88,6 @@ tasks {
         inputs.property("mixinJava", mixinJava)
         filesMatching("*.mixins.json") {
             expand("java" to mixinJava)
-        }
-        val ctNamespace = if (sc.current.parsed >= "26.1") "official" else "named"
-        inputs.property("ctNamespace", ctNamespace)
-        filesMatching("offlinelan.ct") {
-            expand("ctNamespace" to ctNamespace)
         }
     }
 

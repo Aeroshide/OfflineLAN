@@ -19,7 +19,6 @@
   "mixins": [
     "offlinelan.mixins.json"
   ],
-  "accessWidener": "offlinelan.ct",
   "depends": {
     "fabricloader": ">=0.15.0",
     "minecraft": "${minecraft}"

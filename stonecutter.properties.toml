@@ -59,10 +59,10 @@ deps.fabric_api = "0.155.3+26.1.2"
 
 ["1.21.11"]
 # Mod compatibility range in fabric.mod.json
-mod.mc_compat = ">=1.21 <=1.21.11"
+mod.mc_compat = "1.21.11"
 
 # List of releases to be marked compatible on Modrinth/Curseforge
-mod.mc_releases = ["1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11"]
+mod.mc_releases = ["1.21.11"]
 
 # Per-version dependencies
 deps.fabric_api = "0.141.6+1.21.11"
@@ -229,10 +229,10 @@ deps.fabric_api = "0.92.12+1.20.1"
 
 ["1.19.4"]
 # Mod compatibility range in fabric.mod.json
-mod.mc_compat = ">=1.19 <=1.21.11"
+mod.mc_compat = ">=1.19 <=1.21.10"
 
 # List of releases to be marked compatible on Modrinth/Curseforge
-mod.mc_releases = ["1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4", "1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5", "1.20.6", "1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11"]
+mod.mc_releases = ["1.19", "1.19.1", "1.19.2", "1.19.3", "1.19.4", "1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4", "1.20.5", "1.20.6", "1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5", "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10"]
 
 # Per-version dependencies
 deps.fabric_api = "0.87.2+1.19.4"
